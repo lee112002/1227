@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115-1 職場即戰力｜個人學期報告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-dots: #e5dfd3;
+      --surface: #fffdf9;
+      --surface-soft: #f6f2ea;
+      --ink: #1e241f;
+      --muted: #5a635b;
+      --primary: #1f4536;
+      --primary-light: #2d5d4a;
+      --primary-tint: #e8efe9;
+      --accent: #b86c43;
+      --accent-tint: #f5ebe4;
+      --line: #e2dacd;
+      --line-strong: #d1c7b6;
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-sm: 0 4px 14px rgba(30, 36, 31, 0.04);
+      --shadow-md: 0 14px 36px rgba(30, 36, 31, 0.06);
+      --shadow-lg: 0 22px 54px rgba(30, 36, 31, 0.08);
+      --serif: "Noto Serif TC", Georgia, "Songti TC", serif;
+      --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dots) 0.9px, transparent 0.9px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.72;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 頂部導覽列：首頁徹底隱藏 */
+    #top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(244, 241, 234, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 24px;
+    }
+
+    #top-nav.nav-hidden-home {
+      display: none !important;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(31, 69, 54, 0.07);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 69, 54, 0.22);
+    }
+
+    /* 主容器 */
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-view {
+      display: none;
+      animation: pageReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    #view-home.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 88px);
+    }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== 首頁編輯誌風主卡 ===== */
+    .home-shell {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      padding: 52px 48px 46px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .home-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 65%, var(--accent) 100%);
+    }
+
+    .home-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 30px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .home-title {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4vw, 3.05rem);
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .home-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 560px;
+    }
+
+    .home-meta {
+      text-align: right;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      min-width: 210px;
+    }
+
+    .home-meta strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .portal-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 26px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 236px;
+      position: relative;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-num {
+      font-family: var(--serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: rgba(31, 69, 54, 0.16);
+      line-height: 1;
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      transition: color 0.24s ease;
+    }
+
+    .portal-card:hover .card-num {
+      color: rgba(184, 108, 67, 0.35);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      background: var(--primary-tint);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .portal-card h2 {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .portal-card p {
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+      line-height: 1.66;
+    }
+
+    .card-action {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-action span {
+      transition: transform 0.2s ease;
+    }
+
+    .portal-card:hover .card-action span {
+      transform: translateX(4px);
+    }
+
+    /* ===== 內頁共用標題 ===== */
+    .section-header {
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* KPI 指標列 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .kpi-value {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .kpi-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* 圖文對照區塊 */
+    .split-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.06fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .split-block.reverse {
+      grid-template-columns: 1fr 1.06fr;
+    }
+
+    .media-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      padding: 12px;
+      cursor: zoom-in;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .media-box:hover {
+      border-color: var(--primary);
+    }
+
+    .media-box img {
+      width: 100%;
+      min-height: 210px;
+      max-height: 380px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .media-caption {
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .text-box h2 {
+      font-family: var(--serif);
+      font-size: 1.26rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .text-box p {
+      font-size: 0.94rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .text-box ul {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .text-box li {
+      margin-bottom: 8px;
+    }
+
+    .prompt-quote {
+      background: var(--accent-tint);
+      border-left: 4px solid var(--accent);
+      padding: 11px 15px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #6f3d21;
+      margin-bottom: 14px;
+    }
+
+    .note-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .note-badge.ai {
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+
+    .note-badge.raw {
+      background: var(--accent-tint);
+      color: #8c4d2d;
+    }
+
+    /* ===== 筆記區 ===== */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .note-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .note-card.wide {
+      grid-column: 1 / -1;
+      border-top: 3px solid var(--primary);
+      padding: 26px;
+    }
+
+    .note-card h3 {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .note-card p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.66;
+    }
+
+    .note-card .media-box img {
+      max-height: 290px;
+    }
+
+    /* 九大系統基模網格 */
+    .archetype-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .archetype-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .archetype-item:hover {
+      border-color: var(--primary);
+    }
+
+    .archetype-item h4 {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .archetype-item p {
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.56;
+      margin-bottom: 4px;
+    }
+
+    /* ===== Q&A 區 ===== */
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .qa-card h2 {
+      font-family: var(--serif);
+      font-size: 1.24rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .qa-question-card {
+      background: linear-gradient(135deg, #f9f6f0 0%, #f1ede4 100%);
+      border-left: 4px solid var(--primary);
+    }
+
+    .qa-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .qa-sub {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .qa-sub h3 {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .qa-sub p {
+      font-size: 0.91rem;
+      color: var(--ink);
+      line-height: 1.68;
+    }
+
+    .qa-sub ul {
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--ink);
+      line-height: 1.68;
+    }
+
+    .qa-sub li {
+      margin-bottom: 6px;
+    }
+
+    .qa-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .svg-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      overflow-x: auto;
+    }
+
+    .qa-diagram-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: zoom-in;
+      text-align: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .qa-diagram-box:hover {
+      border-color: var(--primary);
+    }
+
+    .qa-diagram-box img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .ref-list {
+      padding-left: 22px;
+      font-size: 0.91rem;
+      color: var(--ink);
+      line-height: 1.8;
+    }
+
+    /* 底部翻頁導覽 */
+    .page-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(31, 69, 54, 0.18);
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* 燈箱 */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 22, 19, 0.88);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    #lightbox.open {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 94vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: #fff;
+      color: var(--ink);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 920px) {
+      .home-shell { padding: 34px 24px; }
+      .home-meta { text-align: left; width: 100%; }
+      .home-grid,
+      .kpi-grid,
+      .notes-grid,
+      .archetype-grid { grid-template-columns: 1fr; }
+      .split-block,
+      .split-block.reverse,
+      .qa-grid { grid-template-columns: 1fr; }
+      #view-home.active { min-height: auto; padding-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列（首頁徹底隱藏） -->
+  <header id="top-nav" class="nav-hidden-home">
+    <div class="nav-inner">
+      <div class="nav-brand" onclick="navigate('home')">115-1 職場即戰力</div>
+      <nav class="nav-links">
+        <button class="nav-btn" data-nav="home" onclick="navigate('home')">回首頁</button>
+        <button class="nav-btn" data-nav="sim1" onclick="navigate('sim1')">模擬（一）</button>
+        <button class="nav-btn" data-nav="sim2" onclick="navigate('sim2')">模擬（二）</button>
+        <button class="nav-btn" data-nav="notes" onclick="navigate('notes')">個人筆記</button>
+        <button class="nav-btn" data-nav="qa" onclick="navigate('qa')">WFH-Q&A</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首頁 -->
+    <section id="view-home" class="page-view active">
+      <div class="home-shell">
+        <div class="home-top">
+          <div>
+            <span class="eyebrow">115-1 職場即戰力 · 期末學習檔案</span>
+            <h1 class="home-title">個人學期報告</h1>
+            <p class="home-desc">彙整本學期電腦情境模擬實驗、課堂個案筆記與 Q&amp;A 系統基模，記錄從概念拆解、生活觀察到策略應對的學習歷程。</p>
+          </div>
+          <div class="home-meta">
+            <strong>111203002 李映璇</strong>
+            國北教大 社四甲
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <article class="portal-card" onclick="navigate('sim1')">
+            <div>
+              <div class="card-num">01</div>
+              <span class="card-tag">第一區</span>
+              <h2>電腦情境模擬實驗</h2>
+              <p>收錄 People Express 人民航空與 CleanStart 清潔科技新創兩次模擬結果、轉折分析與 AI 改良建議。</p>
+            </div>
+            <div class="card-action">進入模擬實驗 <span>→</span></div>
+          </article>
+
+          <article class="portal-card" onclick="navigate('notes')">
+            <div>
+              <div class="card-num">02</div>
+              <span class="card-tag">第二區</span>
+              <h2>個人上課筆記與個案歷程</h2>
+              <p>整理 8 份課堂個案筆記原圖與 AI 摘要，並補齊「九大系統基模」結構化重點卡片。</p>
+            </div>
+            <div class="card-action">檢視筆記與個案 <span>→</span></div>
+          </article>
+
+          <article class="portal-card" onclick="navigate('qa')">
+            <div>
+              <div class="card-num">03</div>
+              <span class="card-tag">第三區</span>
+              <h2>彈性週 WFH-Q&A</h2>
+              <p>以生活經驗「滑短影音舒壓卻更空虛」剖析基模八：飲鴆止渴的系統結構與對策。</p>
+            </div>
+            <div class="card-action">閱讀 WFH-Q&A <span>→</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第一區 - 模擬 1：People Express -->
+    <section id="view-sim1" class="page-view">
+      <div class="section-header">
+        <span class="eyebrow">第一區 · 模擬實驗 1 / 2</span>
+        <h1>People Express 人民航空經營模擬器（40 季）</h1>
+        <p>Y1981 Q1 – Y1991 Q1 完整營運週期｜穩健擴張策略實證</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">最終現金餘額</div>
+          <div class="kpi-value">$3,108.0M</div>
+          <div class="kpi-note">長期負債 $155.0M</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">累計淨利</div>
+          <div class="kpi-value">$3,147.6M</div>
+          <div class="kpi-note">40 季完整達成無破產</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">每股股價</div>
+          <div class="kpi-value">$173.23</div>
+          <div class="kpi-note">最終載客率 50.4%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">最終機隊與員工</div>
+          <div class="kpi-value">34 架 / 1,484 人</div>
+          <div class="kpi-note">工時 35h/週・士氣 1.36</div>
+        </div>
+      </div>
+
+      <div class="split-block">
+        <div class="media-box" onclick="openLightbox('assets/pe-result.jpg')">
+          <img src="assets/pe-result.jpg" alt="People Express 結算總覽與參數" />
+          <div class="media-caption">點擊放大檢視｜Y1991 Q1 結算與歷史季報表</div>
+        </div>
+        <div class="text-box">
+          <h2>一、核心成績與決策參數</h2>
+          <p>本次策略成功撐過 10 年（40 季）營運週期且維持穩健獲利，最終服務聲譽維持在 1.11，員工工時控制於 35.0h/週。</p>
+          <ul>
+            <li><strong>客運平均票價：</strong>$0.116 / 座哩（高於人民航空基準 $0.090，略低於傳統巨頭 $0.160）。</li>
+            <li><strong>機隊與人力：</strong>本季新購客機 1 架（在途 2 架）、招募新手 45 人。</li>
+            <li><strong>目標服務深度：</strong>0.4（兼具成本控制與基本服務品質）。</li>
+            <li><strong>報表觀測重點：</strong>左側為 Y1991 Q1 結算時的歷史季報表紀錄（可點擊放大檢視各季數值與現金走勢）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-block reverse">
+        <div class="text-box">
+          <h2>二、三階段營運轉折</h2>
+          <ul>
+            <li><strong>前期穩固起飛（Y1981 Q1–Y1983 Q4）：</strong>機隊凍結在 10 架不盲目擴張，工時從 40h 降至 35h、員工補至 534 人，士氣拉升至 1.36，載客率於 Y1983 Q4 達 92% 滿載。</li>
+            <li><strong>中期擴張紅利（Y1986 Q2–Y1988 Q3）：</strong>連續擴充機隊（10 架 → 25 架），載客率連續 5 年守在 92%，於 Y1988 Q3 創下單季營收 $279.4M、淨利 $147.04M 高峰。</li>
+            <li><strong>後期警訊浮現（Y1988 Q4–Y1991 Q1）：</strong>機隊仍持續增購至 34 架，但載客率從 87.3% 一路滑落至 50.4%，單季淨利縮水至 $72.79M，呈現運能與需求背離。</li>
+          </ul>
+        </div>
+        <div class="media-box" onclick="openLightbox('assets/pe-chart.jpg')">
+          <img src="assets/pe-chart.jpg" alt="People Express 四張趨勢折線圖" />
+          <div class="media-caption">點擊放大檢視｜機隊、載客率、損益與無形資產趨勢</div>
+        </div>
+      </div>
+
+      <div class="split-block">
+        <div class="media-box" onclick="openLightbox('assets/pe-cld.jpg')">
+          <img src="assets/pe-cld.jpg" alt="People Express 系統動力學因果迴路" />
+          <div class="media-caption">點擊放大檢視｜系統動力學核心反饋機制</div>
+        </div>
+        <div class="text-box">
+          <h2>三、AI 診斷與決策改良建議</h2>
+          <div class="prompt-quote">AI 提問：「請幫我分析如何改良與改善決策的績效。」</div>
+          <p>本次操作成功避開服務產能過載（B1），但在後期撞上傳統巨頭反制與需求趨緩（B3），以下為三項可改良方向：</p>
+          <ul>
+            <li><strong>動態煞車擴張：</strong>當載客率連續 2 季跌破 80% 時，應將新購客機降回 0 架凍結運能，避免閒置成本侵蝕淨利。</li>
+            <li><strong>票價彈性調整：</strong>面對後期競爭反制，適度下調票價以守住載客率與市佔，取代一路維持原價。</li>
+            <li><strong>人力同步減速：</strong>機隊凍漲時，招募人數調整為僅補足自然離職，維持高士氣並壓低固定人事成本。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn" onclick="navigate('home')">← 回首頁</button>
+        <button class="btn primary" onclick="navigate('sim2')">下一頁：模擬實驗（二）CleanStart →</button>
+      </div>
+    </section>
+
+    <!-- 第一區 - 模擬 2：CleanStart -->
+    <section id="view-sim2" class="page-view">
+      <div class="section-header">
+        <span class="eyebrow">第一區 · 模擬實驗 2 / 2</span>
+        <h1>CleanStart 清潔科技新創模擬器（24 期）</h1>
+        <p>Y1 Q1 – Y7 Q1 創業挑戰｜不稀釋股權的穩健獲利模式</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">剩餘現金</div>
+          <div class="kpi-value">$25,322,643</div>
+          <div class="kpi-note">當季淨利 +$3,862,200</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">公司最終估值</div>
+          <div class="kpi-value">$185.8M</div>
+          <div class="kpi-note">累計淨利 $24,822,643</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">創辦人持股</div>
+          <div class="kpi-value">72.7%</div>
+          <div class="kpi-note">個人身價約 $135.2M</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">累計商辦安裝</div>
+          <div class="kpi-value">11,113 套</div>
+          <div class="kpi-note">當季接單 1,064 / 交付 1,440</div>
+        </div>
+      </div>
+
+      <div class="split-block">
+        <div class="media-box" onclick="openLightbox('assets/cs-result.jpg')">
+          <img src="assets/cs-result.jpg" alt="CleanStart 結算總覽與參數" />
+          <div class="media-caption">點擊放大檢視｜CleanStart 結算總覽與決策參數</div>
+        </div>
+        <div class="text-box">
+          <h2>一、核心成績與決策參數</h2>
+          <p>曾接受 Seed 天使輪融資（$750k，釋出 20% 股權），後續未再接受 A 輪稀釋，維持 72.7% 持股並以穩健現金流走完 24 期。</p>
+          <ul>
+            <li><strong>系統單價：</strong>$8,600（高於同業基準 $7,200），單位硬體成本降至 $1,600。</li>
+            <li><strong>團隊規模：</strong>研發 80 人 / 業務 69 人，員工士氣 132%，產品品質達 2.87x。</li>
+            <li><strong>薪資與激勵：</strong>每人季底薪 $30,000、選擇權池 12.0%、利潤分紅 12.0%。</li>
+            <li><strong>交付現況：</strong>當季接單 1,064 套、交付 1,440 套，交付節奏已追上並消化前期訂單。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="split-block reverse">
+        <div class="text-box">
+          <h2>二、三階段成長轉折</h2>
+          <ul>
+            <li><strong>前期燒錢與打底（Y1 Q1–Y2 Q1）：</strong>從 3 名研發、1 名業務起步，前 5 季虧損（Y1 Q3 虧損 -$135,691）；穩步調價與累積安裝量後，於 Y2 Q2 正式轉虧為盈（+$57,548）。</li>
+            <li><strong>中期加速與規模效應（Y2 Q3–Y5 Q4）：</strong>研發與業務同步擴編，產品性能與知名度快速攀升，Y5 Q4 累計安裝量突破 5,244 套，剩餘現金近 $11M。</li>
+            <li><strong>後期爆發與估值起飛（Y6 Q1–Y7 Q1）：</strong>進入指數成長期，Y7 Q1 單季營收達 $12,384,000，公司總估值從 Y6 Q1 的 $111.98M 衝上 $185.84M。</li>
+          </ul>
+        </div>
+        <div class="media-box" onclick="openLightbox('assets/cs-chart.jpg')">
+          <img src="assets/cs-chart.jpg" alt="CleanStart 四張趨勢圖表" />
+          <div class="media-caption">點擊放大檢視｜營收、安裝量、估值與團隊規模趨勢</div>
+        </div>
+      </div>
+
+      <div class="split-block">
+        <div class="media-box" onclick="openLightbox('assets/cs-cld.jpg')">
+          <img src="assets/cs-cld.jpg" alt="CleanStart 系統動力學反饋機制" />
+          <div class="media-caption">點擊放大檢視｜系統動力學正負反饋機制</div>
+        </div>
+        <div class="text-box">
+          <h2>三、AI 診斷與決策改良建議</h2>
+          <div class="prompt-quote">AI 提問：「請幫我分析如何改良與改善決策的績效。」</div>
+          <p>本次操作在 Seed 天使輪後避免後續股權稀釋（B2），並靠學習曲線（R1）與口碑效應（R2）推升估值；可從產能與定價節奏進一步優化：</p>
+          <ul>
+            <li><strong>提前擴充交付人力：</strong>在接單量開始拉升的階段，提前校準研發與工程人力招募，減少前期交付延遲。</li>
+            <li><strong>動態微調單價與激勵：</strong>在毛利與士氣（132%）穩健的前提下，視市場需求彈性調整單價與分紅比例，兼顧現金流與留才。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <div class="nav-group">
+          <button class="btn" onclick="navigate('sim1')">← 上一頁：模擬實驗（一）</button>
+          <button class="btn" onclick="navigate('home')">回首頁</button>
+        </div>
+        <button class="btn primary" onclick="navigate('notes')">下一頁：個人筆記與個案 →</button>
+      </div>
+    </section>
+
+    <!-- 第二區：個人上課筆記與個案歷程 -->
+    <section id="view-notes" class="page-view">
+      <div class="section-header">
+        <span class="eyebrow">第二區</span>
+        <h1>個人上課筆記與個案歷程</h1>
+        <p>完整保留手寫筆記原圖（點擊可放大檢視），可辨識段落搭配 AI 輔助統整，並補齊「九大系統基模」講義重點。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterNotes('all', this)">全部顯示（9）</button>
+        <button class="filter-btn" onclick="filterNotes('ai', this)">有 AI 統整（8）</button>
+        <button class="filter-btn" onclick="filterNotes('raw', this)">僅保留原圖（1）</button>
+      </div>
+
+      <div class="notes-grid" id="notes-container">
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-1.jpg')">
+            <img src="assets/note-1.jpg" alt="松林客棧個案筆記" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（一）松林客棧個案與損益成本分析</h3>
+          <p>整理營收 TR = P × Q 與利潤 π = TR - VC - FC 公式；區分雞排 $7（低毛利）與牛排 $14（高毛利）價格帶及常客／觀光客市場區隔，並歸納成本加成定價與早晚盤點控管作法。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-2.jpg')">
+            <img src="assets/note-2.jpg" alt="人民航空公司個案筆記" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（二）人民航空商業模式與系統動力學</h3>
+          <p>記錄航空管制解除後的低價高周轉模式、四層扁平組織與通才／多能工輪調概念；右側搭配系統動力學迴路圖解「成長上限 → 成長與投資不足／捨本逐末」。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-3.jpg')">
+            <img src="assets/note-3.jpg" alt="幸福保險公司個案上" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（三）幸福保險公司（上）：組織與新人適應</h3>
+          <p>分析理賠課組織分工與主管角色（Peter、Grace 等），記錄凱蒂從兼職轉正職後面臨的 SOP 落差、早到加班與績效挫折感。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-4.jpg')">
+            <img src="assets/note-4.jpg" alt="幸福保險公司個案中" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（四）幸福保險公司（中）：錯誤率與配額</h3>
+          <p>整理課內 3% 錯誤率規範、年底旺季案件積壓與每日 8 件配額制度，並指出「早到者拿最上方棘手案件」所形成的 LIFO（後進先出）現象。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-5.jpg')">
+            <img src="assets/note-5.jpg" alt="幸福保險公司個案下" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（五）幸福保險公司（下）：分案改善與 JCM</h3>
+          <p>對照 FIFO 與 LIFO 公平性，提出 Random LIFO、顏色管理、資深帶新人等解法；下方歸納工作特性模型（JCM）五構面：回饋、自主性、任務重要性、技能多元性、任務完整性。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-6.jpg')">
+            <img src="assets/note-6.jpg" alt="班德墊子公式個案筆記" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（六）班德墊子公式與行銷通路配置</h3>
+          <p>探討 4P 與大宗物資化壓力下的行銷策略，比較 TV（60%）、報紙雜誌（24%）與展示 POP（16%）配置，並提出將廣告預算轉向現場銷售獎金與產品組合（bundling）的思考。</p>
+        </article>
+
+        <article class="note-card" data-type="raw">
+          <div class="media-box" onclick="openLightbox('assets/note-7.jpg')">
+            <img src="assets/note-7.jpg" alt="多則職場權力與管理短個案合輯" />
+          </div>
+          <span class="note-badge raw">僅保留原圖</span>
+          <h3>筆記（七）多則職場權力與管理短個案合輯</h3>
+          <p>涵蓋建築先鋒、門戶開放政策、化工廠策略、誰來當家、雙子星大樓等短個案。因手寫批註與箭頭較密集，保留原始手寫筆記避免 AI 誤讀。</p>
+        </article>
+
+        <article class="note-card" data-type="ai">
+          <div class="media-box" onclick="openLightbox('assets/note-8.jpg')">
+            <img src="assets/note-8.jpg" alt="國際化策略與 A-Team 個案筆記" />
+          </div>
+          <span class="note-badge ai">有 AI 統整</span>
+          <h3>筆記（八）國際化策略、FDI 與 A-Team（G+M）</h3>
+          <p>整理海外直接投資（FDI）動機、全球化／跨國／多國在地化策略矩陣，以及區位優勢（LSA）下 Giant 與 Merida 組成 A-Team 推動升級轉型與紅皇后效應。</p>
+        </article>
+
+        <!-- 第九張：九大系統基模 AI 重點統整（無手寫原圖） -->
+        <article class="note-card wide" data-type="ai">
+          <span class="note-badge ai">AI 重點統整 · 課程講義整理</span>
+          <h3>筆記（九）System Archetypes 九大系統基模</h3>
+          <p>九大基模能涵蓋大部分動態性複雜問題，且常互相嵌套（如「成長與投資不足」由「成長上限」與「捨本逐末」組合而成），多角度觀察有助找出根因。</p>
+          <div class="archetype-grid">
+            <div class="archetype-item">
+              <h4>1. 反應遲鈍的調節環路</h4>
+              <p><strong>症狀：</strong>具時間滯延卻急著加大力道，導致矯枉過正。</p>
+              <p><strong>方針：</strong>保持耐心與漸進調整，等效果浮現再微調。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>2. 成長上限</h4>
+              <p><strong>症狀：</strong>快速成長後碰到資源或抗拒限制而停滯甚至衰敗。</p>
+              <p><strong>方針：</strong>別硬推成長環路，應除去或減弱限制來源。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>3. 捨本逐末</h4>
+              <p><strong>症狀：</strong>過度依賴短期症狀解，讓根本解能力萎縮（如過度靠外援）。</p>
+              <p><strong>方針：</strong>聚焦根本解，教人釣魚而非只給魚。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>4. 目標侵蝕</h4>
+              <p><strong>症狀：</strong>短期壓力下不斷調降績效標準或願景來應付過關。</p>
+              <p><strong>方針：</strong>堅持原本的目標、標準與願景，不輕易妥協。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>5. 惡性競爭</h4>
+              <p><strong>症狀：</strong>雙方出於防衛不斷加碼對抗，最後兩敗俱傷。</p>
+              <p><strong>方針：</strong>尋求雙贏與相互容忍，主動釋出降溫訊號。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>6. 富者愈富</h4>
+              <p><strong>症狀：</strong>競爭有限資源時，先贏者越拿越多、弱者越陷困境。</p>
+              <p><strong>方針：</strong>重視整體均衡發展，或區分資源避免惡性競爭。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>7. 共同的悲劇</h4>
+              <p><strong>症狀：</strong>多方競相使用同一有限資源，導致資源耗竭。</p>
+              <p><strong>方針：</strong>透過自我節制、配額管制或使用者付費共同管理。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>8. 飲鴆止渴</h4>
+              <p><strong>症狀：</strong>短期解方有效，卻帶來長期惡化且令人上癮的後遺症。</p>
+              <p><strong>方針：</strong>著眼長期，避免依賴短期對策，僅作緩兵之計。</p>
+            </div>
+            <div class="archetype-item">
+              <h4>9. 成長與投資不足</h4>
+              <p><strong>症狀：</strong>需求爆發卻未提前投資產能，反而降低標準導致流失。</p>
+              <p><strong>方針：</strong>需求前積極擴充未來產能；減緩時先補強產能。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="page-nav">
+        <div class="nav-group">
+          <button class="btn" onclick="navigate('sim2')">← 上一頁：模擬實驗（二）</button>
+          <button class="btn" onclick="navigate('home')">回首頁</button>
+        </div>
+        <button class="btn primary" onclick="navigate('qa')">下一頁：彈性週 WFH-Q&A →</button>
+      </div>
+    </section>
+
+    <!-- 第三區：彈性週 WFH-Q&A -->
+    <section id="view-qa" class="page-view">
+      <div class="section-header">
+        <span class="eyebrow">第三區</span>
+        <h1>彈性週 WFH-Q&A</h1>
+        <p>Q1：生活經驗中觀察到的「系統基模」分析</p>
+      </div>
+
+      <div class="qa-card qa-question-card">
+        <h2>題目</h2>
+        <p>請問你在生活經驗中，觀察或遇到哪種「系統基模」？請說明該「系統基模」的故事、特徵、問題與構成的原因，以及可能的對策。</p>
+      </div>
+
+      <div class="qa-card">
+        <span class="eyebrow" style="margin-bottom: 12px;">選定基模：基模八｜飲鴆止渴</span>
+        <h2>滑短影音舒壓，卻越滑越空虛</h2>
+
+        <div class="qa-grid">
+          <div class="qa-sub">
+            <h3>1. 情境故事</h3>
+            <p>平常度過忙碌的一天後，我總想著稍微喘口氣，因此打開了短影音平台打算滑個幾分鐘舒壓，結果總是不知不覺就滑掉好幾個小時。滑的當下覺得腦袋放空、很輕鬆，但關掉螢幕後卻只覺得滿滿的空虛，回想起來其實根本不記得剛才看了什麼。明明知道這些時間可以拿去做其他更有意義的事，可是下次累了、不想耗費精神心力去啟動那些事時，又會忍不住再度打開短影音。</p>
+          </div>
+          <div class="qa-sub">
+            <h3>2. 基模名稱與特徵</h3>
+            <ul>
+              <li><strong>短期解方立竿見影：</strong>短影音透過極短的刺激與演算法推薦，能立刻提供低門檻的娛樂與逃避感，馬上緩解當下的疲憊與無聊。</li>
+              <li><strong>延遲副作用悄悄累積：</strong>過度滑手機消耗了大量時間與注意力，不僅沒有真正恢復精神，反而帶來強烈的空虛感、罪惡感與時間焦慮。</li>
+              <li><strong>對解方產生依賴：</strong>越是覺得空虛疲憊，越沒有力氣去開始「真正想做的事」，於是更依賴不用動腦的短影音來麻痺自己。</li>
+            </ul>
+          </div>
+          <div class="qa-sub">
+            <h3>3. 核心問題與構成原因</h3>
+            <ul>
+              <li><strong>為什麼問題會反覆出現？</strong>因為「滑短影音」解決的只是當下想逃避疲憊的情緒症狀，卻沒有真正讓大腦休息或解決時間分配的問題。</li>
+              <li><strong>背後的延遲與結構原因：</strong>短影音的「即時快樂」是零延遲的，但它的副作用（空虛感、專注力下降、正事拖延）是滑完才出現的延遲結果；相對地，真正有意義的休閒或學習通常需要一點「啟動門檻」，在疲憊狀態下大腦會本能選擇阻力最小的選項，導致惡性循環不斷強化。</li>
+            </ul>
+          </div>
+          <div class="qa-sub">
+            <h3>4. 可能的對策</h3>
+            <ul>
+              <li><strong>短期止血（增加阻力、換取緩衝）：</strong>設定 App 每日使用時間上限或開啟專注模式；把短影音 App 移出手機首頁，甚至改成只用電腦網頁版看，提高打開的時間成本。</li>
+              <li><strong>長期根本對策（替換低門檻的「真休息」）：</strong>事先列好「低心力、但不會空虛」的休息清單（如閉眼聽 10 分鐘音樂、伸展、泡杯熱茶、出門散步），並把想做的事拆解到極小（如一次只看 2 頁書），降低啟動阻力。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="qa-visual-grid">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 720 182" width="100%" height="182" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1f4536" />
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#b86c43" />
+                </marker>
+              </defs>
+              <rect x="20" y="34" width="140" height="58" rx="12" fill="#fffdf9" stroke="#1f4536" stroke-width="2" />
+              <text x="90" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1e241f">疲憊與壓力</text>
+
+              <rect x="210" y="34" width="140" height="58" rx="12" fill="#fffdf9" stroke="#1f4536" stroke-width="2" />
+              <text x="280" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1e241f">滑短影音舒壓</text>
+
+              <rect x="400" y="34" width="140" height="58" rx="12" fill="#f5ebe4" stroke="#b86c43" stroke-width="2" />
+              <text x="470" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#8c4d2d">空虛與更疲憊</text>
+
+              <rect x="580" y="34" width="120" height="58" rx="12" fill="#e8efe9" stroke="#1f4536" stroke-width="2" />
+              <text x="640" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#1f4536">真休息替代</text>
+
+              <line x1="160" y1="63" x2="205" y2="63" stroke="#1f4536" stroke-width="2" marker-end="url(#arrow)" />
+              <line x1="350" y1="63" x2="395" y2="63" stroke="#1f4536" stroke-width="2" marker-end="url(#arrow)" />
+              <path d="M 470 92 C 470 154, 90 154, 90 98" fill="none" stroke="#b86c43" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-accent)" />
+              <rect x="214" y="130" width="132" height="26" rx="13" fill="#f6f2ea" stroke="#e2dacd" stroke-width="1" />
+              <text x="280" y="147" text-anchor="middle" font-size="12" font-weight="600" fill="#8c4d2d">惡性循環強化問題</text>
+            </svg>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="qa-card">
+        <h2>參考來源</h2>
+        <ol class="ref-list">
+          <li>彼得・聖吉（Peter Senge）著、郭進隆譯（2004）。《第五項修練：學習型組織的藝術與實務》（The Fifth Discipline）。天下文化。</li>
+          <li>課程講義：115-1 職場即戰力《System Archetypes 系統基模》（基模八：飲鴆止渴）。</li>
+        </ol>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn" onclick="navigate('notes')">← 上一頁：個人筆記與個案</button>
+        <button class="btn primary" onclick="navigate('home')">回首頁</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 燈箱放大 -->
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
+    <img id="lightbox-img" src="" alt="放大預覽" />
+  </div>
+
+  <script>
+    function navigate(viewId) {
+      document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('view-' + viewId);
+      if (target) target.classList.add('active');
+
+      const topNav = document.getElementById('top-nav');
+      if (viewId === 'home') {
+        topNav.classList.add('nav-hidden-home');
+      } else {
+        topNav.classList.remove('nav-hidden-home');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === viewId);
+      });
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function filterNotes(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.note-card').forEach(card => {
+        card.style.display = (type === 'all' || card.dataset.type === type) ? 'flex' : 'none';
+      });
+    }
+
+    function openLightbox(src) {
+      const box = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      box.classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === 'lightbox' || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
